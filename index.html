@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sully's Playtests: find playtesters for your indie game</title>
+<meta name="description" content="A free Discord server where indie developers playtest each other's games. Test someone else's game, leave useful feedback, then submit yours.">
+<meta name="theme-color" content="#FFC629">
+<link rel="canonical" href="https://sullygamedevelopment-glitch.github.io/sully-playtests/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sullygamedevelopment-glitch.github.io/sully-playtests/">
+<meta property="og:site_name" content="Sully's Playtests">
+<meta property="og:image" content="https://sullygamedevelopment-glitch.github.io/sully-playtests/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Playtest a game. Get yours playtested.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Sully's Playtests: find playtesters for your indie game">
+<meta property="og:description" content="Test someone else's game, leave useful feedback, then submit yours. A free Discord server for indie developers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFC629'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='%23D11A54' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Dela+Gothic+One&display=swap">
+<style>
+:root {
+  --sun: #FFC629; --navy: #1C2454; --mark: #D11A54; --sky: #CBE8F7; --white: #fff; --soft: #48507D;
+  --display: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --body: 'Atkinson Hyperlegible', Verdana, sans-serif;
+  --edge: clamp(1.25rem, 5vw, 4rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 1.125rem/1.6 var(--body); color: var(--navy); background: var(--white); }
+.wrap { max-width: 72rem; margin-inline: auto; padding-inline: var(--edge); }
+h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5.6vw, 4rem); line-height: 1.12; }
+h1 span { display: block; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.5rem); line-height: 1.2; }
+h3 { font-size: 1.25rem; line-height: 1.35; }
+p { max-width: 62ch; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+
+.join { display: inline-block; padding: .85rem 1.5rem; background: var(--navy); color: var(--white); font-weight: 700; text-decoration: none; border-radius: .4rem; }
+.join:hover { background: #2C3778; }
+
+.hero { background: var(--sun); overflow: hidden; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.25rem; }
+.name { font-family: var(--display); text-decoration: none; }
+.pitch { padding-block: clamp(1rem, 4vw, 3.25rem) 1.5rem; }
+.pitch p { font-size: 1.3rem; line-height: 1.5; margin-block: 1.25rem 1.75rem; max-width: 46ch; }
+.play { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; min-height: 5.5rem; }
+.play button { font: 700 1.125rem var(--body); color: var(--navy); background: none; border: 3px solid var(--navy); border-radius: .4rem; padding: .6rem 1.2rem; min-width: 10.5rem; cursor: pointer; touch-action: manipulation; }
+.play button:hover { background: #FFD866; }
+.play p { flex: 1 1 18rem; line-height: 1.45; }
+@media (max-width: 40rem) { .pitch p { font-size: 1.125rem; margin-block: 1rem 1.25rem; } .pitch { padding-bottom: 1rem; } }
+canvas { display: block; width: 100%; height: 205px; cursor: pointer; touch-action: manipulation; }
+
+section { padding-block: clamp(3rem, 8vw, 6rem); }
+section h2 + p { margin-top: 1rem; }
+.steps { list-style: none; padding: 0; margin-top: 2.25rem; display: grid; gap: 1.75rem; counter-reset: step; max-width: 50rem; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 3.5rem 1fr; }
+.steps li::before { content: counter(step); font: 2.25rem/1 var(--display); color: var(--mark); }
+
+.questions { background: var(--sky); }
+.questions .wrap { display: grid; gap: 2rem clamp(2rem, 6vw, 5rem); }
+.questions ul { list-style: none; padding: 0; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.35; display: grid; gap: .9rem; align-content: start; }
+@media (min-width: 56rem) { .questions .wrap { grid-template-columns: 1fr 1fr; } }
+
+.faq { margin-top: 1.5rem; max-width: 50rem; }
+.faq details { border-bottom: 2px solid var(--sky); }
+.faq summary { font-weight: 700; font-size: 1.2rem; padding-block: 1rem; cursor: pointer; }
+.faq details p { padding-bottom: 1.25rem; }
+
+.launch { background: var(--navy); color: var(--white); }
+.launch p { margin-block: 1rem 1.75rem; }
+.launch .join { background: var(--sun); color: var(--navy); }
+.launch .join:hover { background: #FFD866; }
+.launch :focus-visible { outline-color: var(--white); }
+footer { padding-block: 1.75rem; font-size: 1rem; color: var(--soft); }
+@media (max-width: 30rem) { .bar .join { padding: .6rem 1rem; } .steps li { grid-template-columns: 2.75rem 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="bar" aria-label="Main">
+      <a class="name" href="#top" id="top">Sully's Playtests</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <div class="pitch">
+      <h1><span>Playtest a game.</span> <span>Get yours playtested.</span></h1>
+      <p>A free Discord server where indie developers test each other's games. You leave useful feedback on someone else's game before you submit your own.</p>
+      <a class="join" href="https://discord.gg/RawugfyguK">Join the Discord</a>
+    </div>
+    <div class="play">
+      <button type="button" id="go">Play this level</button>
+      <p id="say" aria-live="polite">One button: jump. Get to the flag. One of these jumps has a problem.</p>
+    </div>
+  </div>
+  <canvas id="level" role="img" aria-label="A tiny platform level with a small gap, a block, a wide gap and a flag. A cross marks each place you fall."></canvas>
+</header>
+
+<main>
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><div><h3>Pick a game</h3><p>Browse the games looking for testers, by genre, platform and session length, and sign up for one.</p></div></li>
+        <li><div><h3>Play it and send feedback</h3><p>Download it from the developer's own page, such as Steam or itch.io, then answer their questions. What you write goes privately to the developer and our staff.</p></div></li>
+        <li><div><h3>Staff check it</h3><p>Real, thoughtful feedback counts, including criticism. Filler and copied answers don't.</p></div></li>
+        <li><div><h3>Submit your game</h3><p>Once it's approved, your game gets its own post for testers to find, and your own questions for them to answer.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="questions">
+    <div class="wrap">
+      <div>
+        <h2>More useful than "looks cool!"</h2>
+        <p>Post a link in most places and it slides out of sight, maybe with a like or two. Here, every tester answers questions about your game. Use this starting set or write your own.</p>
+      </div>
+      <ul>
+        <li>Did you understand the objective?</li>
+        <li>Were the controls intuitive?</li>
+        <li>What did you enjoy most?</li>
+        <li>What frustrated you?</li>
+        <li>Did you encounter bugs?</li>
+        <li>Would you play again?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Before you join</h2>
+      <div class="faq">
+        <details open><summary>How do I find playtesters for my indie game?</summary><p>Join the Discord, playtest another developer's game and leave useful feedback. When staff have checked it, you can submit your game and it's listed for other members to test.</p></details>
+        <details><summary>Does it cost anything?</summary><p>No. Joining, testing and submitting a game are all free.</p></details>
+        <details><summary>Am I guaranteed feedback?</summary><p>No. Every developer has to test a game before submitting one, but they choose which. A clear description, a short session and a build that's easy to run all help yours get picked.</p></details>
+        <details><summary>What does my game need?</summary><p>A playable build with a download or play link on a page such as Steam, itch.io or Game Jolt, a cover image, and a few details like session length and minimum requirements. It doesn't have to be finished.</p></details>
+        <details><summary>Can I submit more than one game?</summary><p>Yes. Each game you submit needs another playtest from you, of a game by a developer you haven't tested for yet.</p></details>
+        <details><summary>I don't make games. Can I still join?</summary><p>Yes. You can play games that aren't out yet, and your feedback can change how they turn out.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="launch">
+    <div class="wrap">
+      <h2>We're new, and looking for launch games</h2>
+      <p>Somebody has to go first. If you have a playable build, join and ask about a launch spot: the first few games are listed without a playtest.</p>
+      <a class="join" href="https://discord.gg/RawugfyguK">Join the Discord</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Sully's Playtests is an independent community and isn't run by Discord.</div></footer>
+
+<script>
+(() => {
+  const canvas = document.getElementById('level'), c = canvas.getContext('2d');
+  const go = document.getElementById('go'), say = document.getElementById('say');
+  const NAVY = '#1C2454', MARK = '#D11A54', WHITE = '#fff';
+  const LEN = 1160, FLAG = 1060, SPEED = 230, GRAVITY = 1800, JUMP = 620, SIZE = 24, GROUND = 142;
+  const gaps = [{ from: 330, to: 410, name: 'the first gap' }, { from: 740, to: 872, name: 'the wide gap' }];
+  const block = { from: 560, to: 584, high: 30, name: 'the block' };
+  const falls = [];
+  let mode = 'ready', x = 70, y = 0, vy = 0, last = 0, W = 0;
+
+  const over = (px) => gaps.find((g) => px > g.from && px < g.to);
+  function size() {
+    const r = devicePixelRatio || 1;
+    W = canvas.clientWidth;
+    canvas.width = W * r; canvas.height = 205 * r;
+    c.setTransform(r, 0, 0, r, 0, 0);
+    draw();
+  }
+  function draw() {
+    // Wide screens show the whole level; narrow ones follow the player.
+    const cam = W >= LEN ? (LEN - W) / 2 : Math.max(0, Math.min(LEN - W, x - W * 0.3));
+    c.clearRect(0, 0, W, 205);
+    c.save(); c.translate(-cam, 0);
+    c.fillStyle = NAVY;
+    let from = -3000;
+    for (const g of [...gaps, { from: 5000, to: 0 }]) { c.fillRect(from, GROUND, g.from - from, 80); from = g.to; }
+    c.fillRect(block.from, GROUND - block.high, block.to - block.from, block.high);
+    c.fillRect(FLAG, GROUND - 90, 5, 90);
+    c.fillStyle = WHITE;
+    c.beginPath(); c.moveTo(FLAG + 5, GROUND - 90); c.lineTo(FLAG + 48, GROUND - 74); c.lineTo(FLAG + 5, GROUND - 58); c.fill();
+    c.strokeStyle = MARK; c.lineWidth = 6; c.lineCap = 'round';
+    for (const f of falls) { c.beginPath(); c.moveTo(f.x - 8, f.y - 8); c.lineTo(f.x + 8, f.y + 8); c.moveTo(f.x + 8, f.y - 8); c.lineTo(f.x - 8, f.y + 8); c.stroke(); }
+    if (mode !== 'fell') {
+      const top = GROUND - y - SIZE;
+      c.fillStyle = WHITE; c.strokeStyle = NAVY; c.lineWidth = 4; c.lineJoin = 'round';
+      c.beginPath(); c.rect(x - SIZE / 2, top, SIZE, SIZE); c.fill(); c.stroke();
+      c.fillStyle = NAVY; c.fillRect(x + 1, top + 7, 3, 6); c.fillRect(x + 7, top + 7, 3, 6);
+    }
+    c.restore();
+  }
+  function fall(name) {
+    falls.push({ x, y: Math.min(GROUND - y - SIZE / 2, 190), name });
+    mode = 'fell'; go.textContent = 'Try again';
+    const same = falls.filter((f) => f.name === name).length;
+    say.textContent = same > 1
+      ? `That's ${same} falls at ${name}. Whoever built this has made that jump hundreds of times and can't see the problem any more. You just did.`
+      : `You fell at ${name}. That cross is feedback: it shows the developer exactly where to look.`;
+  }
+  function win() {
+    mode = 'won'; go.textContent = 'Play again';
+    const n = falls.length;
+    say.textContent = n ? `You made it, after ${n} fall${n === 1 ? '' : 's'}. Those crosses are what a developer can't get by testing alone.`
+      : 'First try! Most levels feel this easy to the person who made them. The wide gap is barely jumpable, and it takes new players to show it.';
+  }
+  function step(now) {
+    if (mode !== 'run') return;
+    let dt = Math.min(0.05, (now - last) / 1000); last = now;
+    while (dt > 0 && mode === 'run') {
+      const d = Math.min(dt, 1 / 240); dt -= d;
+      const grounded = y === 0 && !over(x);
+      x += SPEED * d;
+      if (!grounded || vy > 0) { vy -= GRAVITY * d; y += vy * d; }
+      if (y <= 0 && !over(x) && y > -8) { y = 0; vy = 0; }
+      const g = over(x);
+      if (y < -8) { if (!g || y < -45) fall((g || gaps.find((q) => Math.abs(q.to - x) < 40) || gaps[0]).name); }
+      else if (x + SIZE / 2 > block.from && x - SIZE / 2 < block.to && y < block.high) fall(block.name);
+      else if (x >= FLAG) win();
+    }
+    draw();
+    if (mode === 'run') requestAnimationFrame(step);
+  }
+  function press() {
+    if (mode === 'run') { if (y === 0 && !over(x)) vy = JUMP; return; }
+    if (mode === 'won') falls.length = 0;
+    x = 70; y = 0; vy = 0; mode = 'run'; last = performance.now();
+    go.textContent = 'Jump'; say.textContent = 'Jump with the button, the space bar, or by tapping the level.';
+    requestAnimationFrame(step);
+  }
+  // Act on the press itself, not the release, so jumps feel immediate.
+  go.addEventListener('pointerdown', (e) => { if (e.button === 0) press(); });
+  go.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); if (!e.repeat) press(); } });
+  // Screen readers and voice control send a click with no pointer press before it.
+  go.addEventListener('click', (e) => { if (e.detail === 0) press(); });
+  canvas.addEventListener('pointerdown', (e) => { if (e.button === 0) { press(); e.preventDefault(); go.focus({ preventScroll: true }); } });
+  addEventListener('resize', size);
+  size();
+})();
+</script>
+</body>
+</html>
